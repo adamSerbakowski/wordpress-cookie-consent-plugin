@@ -2,7 +2,7 @@
 /**
  * Consent banner and the reopen button. Values are prepared by the wp_footer hook in cookie-consent.php.
  * @var bool $fullWidth  @var string $style  @var string $ariaBanner  @var string $message (HTML: COOKIE_CONSENT_ALLOWED_HTML)
- * @var string $privacyUrl ('' = no link)  @var string $privacyLink
+ * @var string $privacyUrl ('' = no link)  @var string $privacyLink  @var bool $privacyNewTab
  * @var array<int, array{key: string, name: string, services: string, desc: string}> $categories ([] = single category, no settings)
  * @var string $legend  @var string $necessaryName  @var string $necessaryDesc
  * @var string $btnSettings  @var string $btnSave  @var string $btnReject  @var string $btnAccept  @var string $btnOpen  @var string $ariaOpen
@@ -12,7 +12,7 @@
      role="region" aria-label="<?= esc_attr($ariaBanner) ?>" hidden>
     <p class="cc-text">
         <?= wp_kses($message, COOKIE_CONSENT_ALLOWED_HTML) ?>
-        <?php if ($privacyUrl) : ?><a href="<?= esc_url($privacyUrl) ?>"><?= esc_html($privacyLink) ?></a><?php endif; ?>
+        <?php if ($privacyUrl) : ?><a href="<?= esc_url($privacyUrl) ?>"<?= $privacyNewTab ? ' target="_blank" rel="noopener"' : '' ?>><?= esc_html($privacyLink) ?></a><?php endif; ?>
     </p>
     <?php if ($categories) : ?>
         <fieldset class="cc-cats" hidden>

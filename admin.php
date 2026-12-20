@@ -41,6 +41,7 @@ function cookie_consent_sanitize($in): array
     $out['btn_bg'] = sanitize_hex_color($in['btn_bg'] ?? '') ?: $old['btn_bg'];
     $out['btn_fg'] = sanitize_hex_color($in['btn_fg'] ?? '') ?: $old['btn_fg'];
     $out['full_width'] = empty($in['full_width']) ? 0 : 1;
+    $out['privacy_new_tab'] = empty($in['privacy_new_tab']) ? 0 : 1;
     $out['font_size'] = min(24, max(10, (int) ($in['font_size'] ?? $old['font_size'])));
     $out['test_mode'] = empty($in['test_mode']) ? 0 : 1;
     // Ask again: forced by the checkbox or automatic when services change (the consent covered a different scope).
@@ -85,6 +86,7 @@ function cookie_consent_page(): void
         'btnBg' => $s['btn_bg'],
         'btnFg' => $s['btn_fg'],
         'fullWidth' => (bool) $s['full_width'],
+        'privacyNewTab' => (bool) $s['privacy_new_tab'],
         'fontSize' => (int) $s['font_size'],
         'version' => (int) $s['version'],
     ]);

@@ -6,7 +6,7 @@
  * @var bool $embeds
  * @var array{value: string, placeholder: string} $message (placeholder = automatically composed message)
  * @var array<int, array{key: string, label: string, value: string, placeholder: string}> $texts
- * @var string $btnBg  @var string $btnFg  @var bool $fullWidth  @var int $fontSize  @var int $version
+ * @var string $btnBg  @var string $btnFg  @var bool $fullWidth  @var bool $privacyNewTab  @var int $fontSize  @var int $version
  */
 ?>
 <div class="wrap">
@@ -90,6 +90,11 @@
                 <th scope="row">Width</th>
                 <td><label><input type="checkbox" name="cookie_consent[full_width]" value="1" <?php checked($fullWidth); ?>>
                     Full-width bar (instead of a box up to 720 px)</label></td>
+            </tr>
+            <tr>
+                <th scope="row">Privacy policy link</th>
+                <td><label><input type="checkbox" name="cookie_consent[privacy_new_tab]" value="1" <?php checked($privacyNewTab); ?>>
+                    Open in a new tab (e.g. when the policy is a PDF)</label></td>
             </tr>
             <tr>
                 <th scope="row"><label for="cc-font">Font size</label></th>

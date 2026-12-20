@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, gdpr, consent mode, google analytics
 Requires at least: 4.9.6
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 2.2.2
+Stable tag: 2.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,9 @@ The plugin connects to the services below only if you enter their ID in the sett
 * **LinkedIn Insight Tag** (LinkedIn Corporation): loads `https://snap.licdn.com/li.lms-analytics/insight.min.js`. [User Agreement](https://www.linkedin.com/legal/user-agreement), [Privacy Policy](https://www.linkedin.com/legal/privacy-policy).
 
 == Changelog ==
+
+= 2.3.0 =
+* Option to open the privacy policy link in a new tab.
 
 = 2.2.2 =
 * First public release.

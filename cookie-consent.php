@@ -3,7 +3,7 @@
  * Plugin Name: Cookie Consent
  * Plugin URI: https://github.com/adamSerbakowski/wordpress-cookie-consent-plugin
  * Description: Cookie consent banner with categories (analytics, marketing, functional) and Google Consent Mode v2. Popular services (GA4, GTM, Google Ads, Meta, TikTok, LinkedIn, Clarity, Hotjar) load only after consent. Settings: Settings → Cookies.
- * Version: 2.2.2
+ * Version: 2.3.0
  * Requires PHP: 7.1
  * Author: Adam Serbakowski
  * Author URI: https://github.com/adamSerbakowski
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const COOKIE_CONSENT_ASSETS = '2.2.2';
+const COOKIE_CONSENT_ASSETS = '2.3.0';
 
 // HTML allowed in the message.
 const COOKIE_CONSENT_ALLOWED_HTML = ['a' => ['href' => true, 'target' => true, 'rel' => true], 'strong' => [], 'em' => [], 'br' => []];
@@ -74,6 +74,7 @@ function cookie_consent_settings(): array
         'btn_bg' => '#1428a0',
         'btn_fg' => '#ffffff',
         'full_width' => 0,
+        'privacy_new_tab' => 0, // privacy policy link opens in a new tab (e.g. a PDF)
         'font_size' => 14,
         'test_mode' => 0,       // load services outside production too
         'version' => 1,         // bump = ask everyone for consent again
@@ -230,6 +231,7 @@ add_action('wp_footer', function (): void {
         'message' => cookie_consent_message($s),
         'privacyUrl' => get_privacy_policy_url(),
         'privacyLink' => $text('privacy_link'),
+        'privacyNewTab' => (bool) $s['privacy_new_tab'],
         'categories' => $categories,
         'legend' => $text('legend'),
         'necessaryName' => $text('cat_n_name'),
